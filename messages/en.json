@@ -1,0 +1,16 @@
+{
+  "site": {
+    "name": "Solaroll",
+    "description": "Pay-as-you-go solar on Stellar: households prepay for power, operators and investors are paid as it is used.",
+    "testnetBanner": "Testnet only. No real money moves here."
+  },
+  "home": {
+    "title": "Solar power you pay for as you use it",
+    "lead": "Households top up their meter in USDC. The meter stays on while there is credit and turns off when it runs out. The mini-grid operator and its investors are paid as power is used.",
+    "operatorsTitle": "For operators",
+    "operatorsBody": "See every meter, its credit and its usage, set tariffs and share revenue with investors. Coming in the next milestone.",
+    "householdsTitle": "For households",
+    "householdsBody": "Scan the QR code on your meter to top it up from your phone.",
+    "sourceLink": "Source code on GitHub"
+  }
+}

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Neutral M0 shell. The visual identity is designed in docs/DESIGN.md at the
+   start of M3 (docs/standards/08-ui-and-design.md). */
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --muted: #555555;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212;
+    --foreground: #f2f2f2;
+    --muted: #b3b3b3;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}
