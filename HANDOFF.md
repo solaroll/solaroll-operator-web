@@ -6,7 +6,7 @@ Last updated: 2026-12-10
 
 ## Status
 
-Owner accounts: the GitHub organization `solaroll` is owned by **OTimileyin**, with **akinyemi07** as a member. **akinyemi07 builds this repo from M3**, committing as `akinyemi07 <111285757+akinyemi07@users.noreply.github.com>`; the M0 bootstrap was committed by OTimileyin. No AI co-author lines. akinyemi07 opens one pull request per milestone; OTimileyin merges it locally (`docs/standards/11-wave-launch.md`, Part A).
+Owner accounts: the GitHub organization `solaroll` is owned by **OTimileyin** and **akinyemi07** (both owners). **akinyemi07 builds this repo from M3**, committing as `akinyemi07 <111285757+akinyemi07@users.noreply.github.com>`; the M0 bootstrap was committed by OTimileyin. No AI co-author lines. akinyemi07 opens one pull request per milestone; OTimileyin merges it locally (`docs/standards/11-wave-launch.md`, Part A).
 
 M0 bootstrap is done: `docs/SCREENS.md` specifies every route, the Next.js project builds a neutral home page, formatting and network configuration are tested, and CI runs lint, typecheck, tests, build, audit and secret scan.
 
