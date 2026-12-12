@@ -1,4 +1,4 @@
-
+import { parseMeterId } from "@/lib/format";
 
 export type MeterStatus = "on" | "low" | "off";
 
@@ -73,3 +73,88 @@ const demoRepository = new DemoMeterRepository();
 export async function getFleet(): Promise<FleetData> {
   return demoRepository.getFleet();
 }
+/**
+ * Retrieves one meter by its 64-character ID.
+ * Invalid IDs and unknown meters return null.
+ */
+export async function getMeter(meterId: string): Promise<FleetMeter | null> {
+  const validId = parseMeterId(meterId);
+
+  if (!validId) {
+    return null;
+  }
+
+  const fleet = await getFleet();
+
+  return fleet.meters.find((meter) => meter.meterId === validId) ?? null;
+}
+
+export interface UsageRecord {
+  recordedAt: string;
+  energyWh: bigint;
+}
+
+export interface TopUpRecord {
+  recordedAt: string;
+  amount: bigint;
+}
+
+export interface MeterDetails {
+  source: "demo" | "stellar";
+  meter: FleetMeter;
+  usage: UsageRecord[];
+  topUps: TopUpRecord[];
+}
+
+const demoUsage: Record<string, UsageRecord[]> = {
+  a: [
+    { recordedAt: "2026-12-12T04:00:00Z", energyWh: 850n },
+    { recordedAt: "2026-12-12T06:00:00Z", energyWh: 1200n },
+    { recordedAt: "2026-12-12T08:00:00Z", energyWh: 950n },
+    { recordedAt: "2026-12-12T10:00:00Z", energyWh: 1450n },
+    { recordedAt: "2026-12-12T12:00:00Z", energyWh: 1100n },
+  ],
+  b: [
+    { recordedAt: "2026-12-12T04:00:00Z", energyWh: 450n },
+    { recordedAt: "2026-12-12T06:00:00Z", energyWh: 600n },
+    { recordedAt: "2026-12-12T08:00:00Z", energyWh: 550n },
+    { recordedAt: "2026-12-12T10:00:00Z", energyWh: 700n },
+    { recordedAt: "2026-12-12T12:00:00Z", energyWh: 500n },
+  ],
+  c: [],
+};
+
+const demoTopUps: Record<string, TopUpRecord[]> = {
+  a: [
+    { recordedAt: "2026-12-11T15:30:00Z", amount: 50_000_000n },
+    { recordedAt: "2026-12-09T09:15:00Z", amount: 75_000_000n },
+  ],
+  b: [
+    { recordedAt: "2026-12-12T07:30:00Z", amount: 5_000_000n },
+    { recordedAt: "2026-12-10T11:00:00Z", amount: 10_000_000n },
+  ],
+  c: [],
+};
+
+/**
+ * Retrieves a meter and its illustrative usage and top-up history.
+ */
+export async function getMeterDetails(
+  meterId: string,
+): Promise<MeterDetails | null> {
+  const meter = await getMeter(meterId);
+
+  if (!meter) {
+    return null;
+  }
+
+  const key = meter.meterId.charAt(0);
+
+  return {
+    source: "demo",
+    meter,
+    usage: demoUsage[key] ?? [],
+    topUps: demoTopUps[key] ?? [],
+  };
+}
+
