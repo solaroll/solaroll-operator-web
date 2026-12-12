@@ -1,24 +1,97 @@
 @import "tailwindcss";
 
-/* Neutral M0 shell. The visual identity is designed in docs/DESIGN.md at the
-   start of M3 (docs/standards/08-ui-and-design.md). */
+/* Solaroll design tokens — approved 2026-12-12 */
+
 :root {
-  color-scheme: light dark;
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --muted: #555555;
+  color-scheme: light;
+
+  --canopy: #173D32;
+  --canvas: #F5F7F2;
+  --surface: #FFFFFF;
+  --ink: #17231D;
+  --sun: #D99A24;
+  --alert: #B5473C;
+
+  --muted: #526057;
+  --border: #DCE4DC;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #121212;
-    --foreground: #f2f2f2;
-    --muted: #b3b3b3;
+    color-scheme: dark;
+
+    --canopy: #B9E6D1;
+    --canvas: #101915;
+    --surface: #19241E;
+    --ink: #F0F4EF;
+    --sun: #F2BD55;
+    --alert: #E58A80;
+
+    --muted: #B4C1B8;
+    --border: #34443A;
   }
 }
 
+@theme inline {
+  --color-canopy: var(--canopy);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-sun: var(--sun);
+  --color-alert: var(--alert);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--canopy);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--canopy);
+  color: var(--surface);
 }
