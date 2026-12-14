@@ -2,6 +2,30 @@
 
 Architecture and product decisions for this repo, newest first. Add an entry whenever a choice is made that the PRD, SPEC or standards do not already settle. Never edit an old entry; if a decision changes, add a new entry that supersedes it.
 
+## 2026-12-12: Typography approved
+
+- Status: accepted
+- Context: M3 requires approved typography before design-token implementation.
+- Decision: Inter is approved for the primary interface. IBM Plex Mono is approved for meter identifiers, transaction references and selected numerical readouts.
+- Reason: Inter provides readable interface typography, while IBM Plex Mono gives technical identifiers and numerical information a clear visual distinction.
+- Consequences: Use these typefaces in the design system. Verify font availability and licences, and self-host through `next/font`.
+
+## 2026-12-12: Visual references and component direction approved
+
+- Status: accepted
+- Context: M3 requires an approved visual and layout direction before implementation.
+- Decision: Octopus Energy, Stripe and Enphase are approved as visual references. The application will use a clean, responsive dashboard with a fleet overview, compact data tables, clear status indicators and minimal cards.
+- Reason: The direction combines recognisable energy-sector identity with clear financial and operational information.
+- Consequences: Build reusable application components around this direction, following the approved palette and typography. Validate accessibility and responsive behaviour.
+
+## 2026-12-12: Solaroll visual direction and colour palette approved
+
+- Status: accepted
+- Context: M3 requires a distinct visual identity documented in `docs/DESIGN.md` before screen implementation.
+- Decision: The project owner approved an energy-inspired identity combined with financial-dashboard clarity. The proposed Canopy, Canvas, Surface, Ink, Sun and Alert colour tokens, including their light and dark mode values, are approved.
+- Reason: The identity should communicate reliable solar energy infrastructure while maintaining the clarity and trust expected of a financial operations product.
+- Consequences: These approved colours and visual direction may guide design-token implementation. Typography, visual references and component/layout direction remain pending human sign-off. WCAG 2.2 AA contrast must still be verified before implementation.
+
 ## 2026-12-10: Neutral shell at M0; the visual identity is designed in M3
 
 - Status: accepted
