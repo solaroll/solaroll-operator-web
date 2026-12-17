@@ -22,6 +22,8 @@ M0 bootstrap is done: `docs/SCREENS.md` specifies every route, the Next.js proje
 
 ## Next step
 
+Repo upkeep, spread out so the history grows steadily: security checks (Dependabot, dependency review, ClamAV scan) were added on 2026-12-17. Week of 2026-12-21: add a release workflow and tag `v0.1.0` (branch `chore/release-workflow`). Week of 2026-12-28: add `roadmap.md` (branch `docs/roadmap`). Both branches are prepared locally only.
+
 M3 (akinyemi07), on branch `m3-operator-web`: write `docs/DESIGN.md` first (`docs/standards/08-ui-and-design.md`); then a data layer in `lib/` with the contract interface from `solaroll-contracts/SPEC.md` and an in-memory demo implementation (with a visible "Demo data" badge); then `/fleet`, `/meters/[meterId]`, `/revenue` and `/top-up/[meterId]`; wallet connection with Stellar Wallets Kit; tests and Playwright end-to-end tests for each route. Switch to the real contracts when OTimileyin sends the testnet ids.
 
 ## Open questions
